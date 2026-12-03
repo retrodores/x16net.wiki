@@ -1,8 +1,8 @@
 # X16 Gopher and diagnostics
 
-The refreshed Gopher kit ships in [X16 For All Time v1.0.10](https://github.com/retrodores/x16-for-all-time/releases/tag/v1.0.10). In the launcher, open **Servers** to start the Gopher fixture and run a bundled program. Use the R49 Serial/Network overlay with **Serial Card** enabled for emulation. On a physical Commander X16, copy the PRGs and their matching `x16net.bin` to the same SD directory. Use a TexElec Serial & ESP32 Network Card with ZiModem connected to Wi-Fi.
+The refreshed Gopher kit is available as the [standalone x16net 0.1.4 Gopher ZIP](https://github.com/retrodores/x16net/releases/download/v0.1.4/x16net-gopher-0.1.4.zip) and ships in [X16 For All Time v1.0.10](https://github.com/retrodores/x16-for-all-time/releases/tag/v1.0.10). In the launcher, open **Servers** to start the Gopher fixture and run a bundled program. Use the R49 Serial/Network overlay with **Serial Card** enabled for emulation. On a physical Commander X16, copy the PRGs and their matching `x16net.bin` to the same SD directory. Use a TexElec Serial & ESP32 Network Card with ZiModem connected to Wi-Fi.
 
-The [standalone v0.1.3 release](https://github.com/retrodores/x16net/releases/tag/v0.1.3) predates this browser interface and the UART changes in the launcher kit. The launcher kit includes the matching library, fixture manifest, and standalone fixture servers. See the [bundled kit and its source manifest](https://github.com/retrodores/x16-for-all-time/tree/v1.0.10/DiagnosticKits/Gopher).
+Both kits include the matching library, fixture manifest, and standalone fixture servers. The v0.1.4 ZIP also includes a buildable source tree for all four programs. See the [bundled kit and its source manifest](https://github.com/retrodores/x16-for-all-time/tree/v1.0.10/DiagnosticKits/Gopher).
 
 | Program | Use | Output |
 | --- | --- | --- |
@@ -25,4 +25,4 @@ The browser automatically logs unsuccessful page requests and can append the ful
 
 The browser entry point is `examples/gopher.p8`. The three diagnostic utilities share `examples/gopher_diag.p8`, with mode 0 for GDIAG, 1 for GCOMPARE, and 2 for GTIMING. Imported modules live in `examples/`. The Prog8 bindings live in `prog8/x16net.p8` and the 65C02 library source is `src/x16net.asm`.
 
-For the launcher build, use the x16net revision and the two source patches recorded in the [kit manifest](https://github.com/retrodores/x16-for-all-time/blob/v1.0.10/DiagnosticKits/Gopher/source.json). With Prog8, 64tass, and Python installed, run `make gopher-kit` from that source checkout to build the library and all four PRGs.
+For the standalone build, use the `source/` directory in the Gopher ZIP or check out [x16net v0.1.4](https://github.com/retrodores/x16net/tree/v0.1.4). With Prog8, 64tass, and Python installed, run `make gopher-kit` from that directory. For the exact binaries shipped with launcher v1.0.10, use the x16net revision and patches in the [launcher kit manifest](https://github.com/retrodores/x16-for-all-time/blob/v1.0.10/DiagnosticKits/Gopher/source.json).
