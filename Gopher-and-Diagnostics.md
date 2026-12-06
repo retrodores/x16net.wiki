@@ -1,8 +1,8 @@
 # X16 Gopher and diagnostics
 
-**Released kit.** x16net v0.1.4 contains the TexElec Gopher browser and three diagnostic programs. The ZIP includes their buildable sources, matching library, fixture manifest, and standalone fixture servers. X16 For All Time v1.0.10 also bundles the TexElec browser. For emulation, enable **Serial Card** with the R49 overlay. On hardware, keep the PRGs and matching `x16net.bin` in the same SD directory and connect the card’s ZiModem to Wi-Fi. [Standalone v0.1.4 Gopher ZIP](https://github.com/retrodores/x16net/releases/download/v0.1.4/x16net-gopher-0.1.4.zip) · [X16 For All Time v1.0.10](https://github.com/retrodores/x16-for-all-time/releases/tag/v1.0.10)
+**Released kit.** x16net v0.2.0 includes all three Gopher builds, four x16net diagnostics, their buildable source and bindings, and the fixture and decoder. The native TexElec browser and diagnostics are in the ZIP root. Open `CALYPSO/` for the direct Calypso build or `SOCKETS/` for the portable build. Keep each browser with its matching driver files. [Standalone v0.2.0 Gopher ZIP](https://github.com/retrodores/x16net/releases/download/v0.2.0/x16net-gopher-0.2.0.zip) · [Release notes and checksums](https://github.com/retrodores/x16net/releases/tag/v0.2.0)
 
-**Three-browser draft.** All three builds share the x16net browser UI, Gopher protocol code, and Diagnostics menu. The portable build uses the same PRG on either card. Local R49 emulator checks passed for all four card and access-method combinations. Windows installed-kit hashes and SD export verified. An intermittent delayed-response failure in the Windows portable probe remains open, and physical-card validation is pending. [x16net development source](https://github.com/retrodores/x16net/tree/native-calypso-gopher) · [X16 For All Time draft kits](https://github.com/retrodores/x16-for-all-time/tree/three-x16net-gophers/DiagnosticKits) · [Windows CI evidence](https://github.com/retrodores/x16-for-all-time/actions/runs/47616551474)
+**Launcher kits.** The three builds share the x16net browser UI, Gopher protocol code, and Diagnostics menu. The portable build uses the same PRG on either card. X16 For All Time uses the same fixture in its **Servers** tab. The launcher’s three-kit integration is in a separate draft. Local R49 emulator checks passed for all four card and access-method combinations. Windows installed-kit hashes and SD export verified for the draft. An intermittent delayed-response failure in the Windows launcher probe remains open, and physical-card validation of the new paths is pending. [X16 For All Time releases](https://github.com/retrodores/x16-for-all-time/releases) · [Launcher draft kits](https://github.com/retrodores/x16-for-all-time/tree/three-x16net-gophers/DiagnosticKits) · [Windows launcher evidence](https://github.com/retrodores/x16-for-all-time/actions/runs/47616551474)
 
 | Build | Runtime files | Prog8 build command |
 | --- | --- | --- |
@@ -10,9 +10,9 @@
 | Calypso native | `GOPHER.PRG`, stock release-9 `NET.BIN` | `make calypso-gopher` |
 | Portable sockets | `GOPHER.PRG`, `sockets.bin`, and `x16net.bin` or `NET.BIN` for the chosen card | `make portable-gopher` |
 
-The draft uses R49 [Serial/Network overlay 0.3.0](https://github.com/oodler577/x16-emulator/releases/tag/serial-network-v0.3.0), with `-serialcard` for TexElec and `-calypsocard` for Calypso. Portable runs select the card with ASCII `T` or `C` in `CARD.CFG`. The native Calypso build calls the vendored Gillham bindings directly. The x16net vendoring directory records upstream revisions, licenses, and driver source. [Third-party files and credits](https://github.com/retrodores/x16net/tree/native-calypso-gopher/third_party) · [Gillham’s original browser and bindings](https://github.com/gillham/X16/tree/5c159183c57444e2a54ebb270f2736937133dd45/gopher) · [Calypso driver source](https://codeberg.org/smrobtzz/x16-esp-fw/src/tag/9)
+For emulation, use R49 [Serial/Network overlay 0.3.0](https://github.com/oodler577/x16-emulator/releases/tag/serial-network-v0.3.0), with `-serialcard` for TexElec and `-calypsocard` for Calypso. Portable runs select the card with ASCII `T` or `C` in `CARD.CFG`. The native Calypso build calls the vendored Gillham bindings directly. The x16net vendoring directory records upstream revisions, licenses, and driver source. [Third-party files and credits](https://github.com/retrodores/x16net/tree/v0.2.0/third_party) · [Gillham’s original browser and bindings](https://github.com/gillham/X16/tree/5c159183c57444e2a54ebb270f2736937133dd45/gopher) · [Calypso driver source](https://codeberg.org/smrobtzz/x16-esp-fw/src/tag/9)
 
-## Released TexElec programs
+## Browser and TexElec diagnostic programs
 
 | Program | Use | Output |
 | --- | --- | --- |
@@ -35,15 +35,15 @@ The browser automatically logs unsuccessful page requests and can append the ful
 
 The browser entry point is `examples/gopher.p8`. The three diagnostic utilities share `examples/gopher_diag.p8`, with mode 0 for GDIAG, 1 for GCOMPARE, and 2 for GTIMING. Imported modules live in `examples/`. The Prog8 bindings live in `prog8/x16net.p8` and the 65C02 library source is `src/x16net.asm`.
 
-For the standalone build, use the `source/` directory in the Gopher ZIP or check out [x16net v0.1.4](https://github.com/retrodores/x16net/tree/v0.1.4). With Prog8, 64tass, and Python installed, run `make gopher-kit` from that directory. For the exact binaries shipped with launcher v1.0.10, use the x16net revision and patches in the [launcher kit manifest](https://github.com/retrodores/x16-for-all-time/blob/v1.0.10/DiagnosticKits/Gopher/source.json).
+For the standalone build, use the `source/` directory in the Gopher ZIP or check out [x16net v0.2.0](https://github.com/retrodores/x16net/tree/v0.2.0). With Prog8, 64tass, and Python installed, run `make gopher-kit` from that directory. The target builds all three browsers and the four x16net diagnostics, along with the two network libraries.
 
 
-## Draft diagnostic source map
+## Diagnostic source map
 
 | Program | Canonical source |
 | --- | --- |
-| `GDIAG.PRG`, `GCOMPARE.PRG`, `GTIMING.PRG` | Three build modes of [x16net `examples/gopher_diag.p8`](https://github.com/retrodores/x16net/blob/fe4e9e491bdec6149018edcfdc8d649bcc379f1c/examples/gopher_diag.p8) |
-| `SPROBE.PRG` | [x16net `examples/socket_probe.p8`](https://github.com/retrodores/x16net/blob/fe4e9e491bdec6149018edcfdc8d649bcc379f1c/examples/socket_probe.p8) |
+| `GDIAG.PRG`, `GCOMPARE.PRG`, `GTIMING.PRG` | Three build modes of [x16net `examples/gopher_diag.p8`](https://github.com/retrodores/x16net/blob/v0.2.0/examples/gopher_diag.p8) |
+| `SPROBE.PRG` | [x16net `examples/socket_probe.p8`](https://github.com/retrodores/x16net/blob/v0.2.0/examples/socket_probe.p8) |
 | `TPROBE.PRG`, `CPROBE.PRG` | Two builds of [X16 For All Time `Scripts/GopherProbe/probe.asm`](https://github.com/retrodores/x16-for-all-time/blob/084eb910430c24ba56ce00ba90d55f354c786bd6/Scripts/GopherProbe/probe.asm) |
 
 Start, export, and retrieve logs from the launcher’s **Servers**, **Bundled
